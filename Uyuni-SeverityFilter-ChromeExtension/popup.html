@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: sans-serif; width: 300px; padding: 12px; margin: 0; }
+    h3 { margin: 0 0 10px; font-size: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; font-size: 13px; }
+    .badge { padding: 2px 8px; border-radius: 4px; color: white; font-weight: bold; font-size: 12px; }
+    .critical { background: #cc0000; }
+    .important { background: #ec7a08; }
+    .num { font-weight: bold; font-size: 15px; }
+    .muted { color: #888; font-size: 12px; }
+    hr { border: none; border-top: 1px solid #ddd; margin: 8px 0; }
+    label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+    input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; }
+    .debug { background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; padding: 6px; margin-top: 4px; font-size: 11px; font-family: monospace; word-break: break-all; }
+    .ok { color: green; font-weight: bold; }
+    .bad { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>🛡 Uyuni Severity Filter <span style="font-size:10px;color:#aaa;font-weight:normal">v2.4.1</span></h3>
+  <div class="row">
+    <span><span class="badge critical">Critical</span> &amp; <span class="badge important">Important</span></span>
+    <span class="num" id="shown">—</span>
+  </div>
+  <div class="row muted">
+    <span>Moderate / Low</span>
+    <span id="hidden">—</span>
+  </div>
+  <hr>
+  <label>
+    <input type="checkbox" id="toggle" checked>
+    Show only Critical &amp; Important
+  </label>
+  <hr>
+  <div style="font-size:11px;color:#666">Patch table rows (tbody): <b id="total">—</b></div>
+  <div style="font-size:11px;color:#888;margin-top:2px">No severity parsed: <b id="unparsed">—</b> <span class="muted">(should be 0)</span></div>
+  <div style="font-size:11px;color:#666;margin-top:4px">
+    Inline hide: <b id="inlineHide">—</b> &nbsp; Computed hide: <b id="computedHide">—</b>
+  </div>
+  <div style="font-size:11px;color:#666;margin-top:4px">Classes found:</div>
+  <div class="debug" id="classes">—</div>
+  <div style="font-size:11px;color:#666;margin-top:4px">DOM chain (Moderate → up):</div>
+  <div class="debug" id="chain">—</div>
+  <script src="popup.js"></script>
+</body>
+</html>

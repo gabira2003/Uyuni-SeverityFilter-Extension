@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Uyuni Severity Filter",
+  "version": "2.4.1",
+  "description": "Show only Critical & Important patches in Uyuni",
+  "content_scripts": [
+    {
+      "matches": ["https://*/rhn/*", "http://*/rhn/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "permissions": ["storage", "tabs", "activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Uyuni Severity Filter"
+  }
+}
